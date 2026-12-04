@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+*.tmp
+
+# MacOS specific ignores
+**/.DS_Store
+
+# Temp DLL specific ignores
+/addons/**/bin/~*.dll*
