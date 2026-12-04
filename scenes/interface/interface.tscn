@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://uucbbkkjmw1q"]
 
 [ext_resource type="Script" uid="uid://c1clmh7r8sc26" path="res://scenes/interface/interface.gd" id="1_jrra2"]
+[ext_resource type="Script" uid="uid://ddchs2cequtpe" path="res://scenes/interface/graph_edit.gd" id="2_7i0gs"]
 [ext_resource type="PackedScene" uid="uid://cx5ttvo8mg86" path="res://scenes/world/world.tscn" id="2_imcys"]
+[ext_resource type="PackedScene" uid="uid://bluaoior4b773" path="res://entities/nodes/takeoff/takeoff_node.tscn" id="2_ubrc0"]
+[ext_resource type="PackedScene" uid="uid://dijauc3c70qgl" path="res://entities/nodes/land/land_node.tscn" id="3_8uj4h"]
+[ext_resource type="PackedScene" uid="uid://hghudkkvit8p" path="res://entities/nodes/wait/wait_node.tscn" id="3_qqekr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_372rn"]
 bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
@@ -13,30 +17,6 @@ content_margin_right = 4.0
 content_margin_bottom = 5.0
 bg_color = Color(0.56078434, 0.5803922, 0.77254903, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yu1p"]
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 12.0
-bg_color = Color(1, 1, 0.9607843, 1)
-border_color = Color(0.325, 0.325, 0.325, 0.6)
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1tf0"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.2627451, 0.23137255, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_detail = 5
-
-[sub_resource type="LabelSettings" id="LabelSettings_2yu1p"]
-font_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
-
 [node name="Interface" type="Control" unique_id=1499474540]
 layout_mode = 3
 anchors_preset = 15
@@ -45,14 +25,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jrra2")
-
-[node name="Label" type="Label" parent="." unique_id=786347123]
-layout_mode = 0
-offset_left = 39.0
-offset_top = -63.0
-offset_right = 79.0
-offset_bottom = -40.0
-text = "https://lospec.com/palette-list/window-of-opportunity"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1986215183]
 layout_mode = 1
@@ -77,7 +49,8 @@ text = "File"
 [node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=1665911083]
 layout_mode = 2
 size_flags_vertical = 3
-split_offsets = PackedInt32Array(0, 0)
+split_offsets = PackedInt32Array(-16, -76)
+split_offset = -16
 
 [node name="NodesPanel" type="Panel" parent="VBoxContainer/HSplitContainer" unique_id=734053926]
 layout_mode = 2
@@ -101,56 +74,35 @@ size_flags_stretch_ratio = 2.0
 theme_override_colors/grid_major = Color(1, 1, 0.9607843, 0.2)
 theme_override_colors/grid_minor = Color(1, 1, 0.9607843, 0.050980393)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ttysw")
+snapping_distance = 10
+right_disconnects = true
 minimap_enabled = false
 show_grid_buttons = false
 show_minimap_button = false
 show_arrange_button = false
+script = ExtResource("2_7i0gs")
 
-[node name="StartNode" type="GraphNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1721523987]
+[node name="TakeoffNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1220052554 instance=ExtResource("2_ubrc0")]
 layout_mode = 0
-offset_right = 138.0
-offset_bottom = 78.0
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_2yu1p")
-theme_override_styles/titlebar = SubResource("StyleBoxFlat_f1tf0")
-title = "Start"
-slot/0/left_enabled = false
-slot/0/left_type = 0
-slot/0/left_color = Color(1, 1, 1, 1)
-slot/0/left_icon = null
-slot/0/right_enabled = false
-slot/0/right_type = 0
-slot/0/right_color = Color(1, 1, 1, 1)
-slot/0/right_icon = null
-slot/0/draw_stylebox = true
 
-[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/GraphEdit/StartNode" unique_id=1497226544]
-layout_mode = 2
-text = "On begin"
-label_settings = SubResource("LabelSettings_2yu1p")
-
-[node name="EndNode" type="GraphNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1447424552]
+[node name="WaitNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1420549148 instance=ExtResource("3_qqekr")]
 layout_mode = 0
-offset_left = 400.0
-offset_right = 538.0
-offset_bottom = 78.0
+offset_left = 200.0
+offset_top = 2.0
+offset_right = 320.0
+offset_bottom = 122.0
 mouse_filter = 1
-position_offset = Vector2(400, 0)
-title = "End"
-slot/0/left_enabled = false
-slot/0/left_type = 0
-slot/0/left_color = Color(1, 1, 1, 1)
-slot/0/left_icon = null
-slot/0/right_enabled = false
-slot/0/right_type = 0
-slot/0/right_color = Color(1, 1, 1, 1)
-slot/0/right_icon = null
-slot/0/draw_stylebox = true
+position_offset = Vector2(200, 2)
 
-[node name="Label" type="Label" parent="VBoxContainer/HSplitContainer/GraphEdit/EndNode" unique_id=1845269819]
-layout_mode = 2
-text = "On end"
-label_settings = SubResource("LabelSettings_2yu1p")
+[node name="LandNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1450394971 instance=ExtResource("3_8uj4h")]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 4.0
+offset_right = 519.0
+offset_bottom = 124.0
+mouse_filter = 1
+position_offset = Vector2(399, 4)
 
 [node name="ViewPanel" type="Panel" parent="VBoxContainer/HSplitContainer" unique_id=849905742]
 layout_mode = 2
@@ -171,8 +123,8 @@ size_flags_vertical = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/SubViewportContainer" unique_id=631267420]
-handle_input_locally = false
-size = Vector2i(323, 310)
+scaling_3d_scale = 2.0
+size = Vector2i(399, 310)
 render_target_update_mode = 4
 
 [node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/SubViewportContainer/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]

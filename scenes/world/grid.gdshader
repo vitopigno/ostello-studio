@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_add, diffuse_lambert, specular_schlick_ggx;
+render_mode blend_add, diffuse_lambert, specular_schlick_ggx, cull_disabled;
 
 uniform vec3 grid_color : source_color = vec3(1.0, 1.0, 1.0);
 uniform float grid_size = 2.0;

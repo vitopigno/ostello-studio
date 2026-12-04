@@ -1,0 +1,8 @@
+extends "../base_node.gd"
+
+
+func _ready() -> void:
+	set_slot(0,
+		false, 0, SLOT_COLOR,
+		true, 0, SLOT_COLOR
+	)
