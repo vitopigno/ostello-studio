@@ -1,8 +1,8 @@
 extends Camera3D
 
 
-var PAN_SENSITIVITY: float = 0.0250
-var ROT_SENSITIVITY: float = 0.0075
+const PAN_SENSITIVITY: float = 0.0250
+const ROT_SENSITIVITY: float = 0.0075
 
 @onready var pivot: Node3D = get_parent()
 
@@ -23,3 +23,15 @@ func _input(event: InputEvent) -> void:
 		# Prevent the camera from rotating too far up or down.
 		pivot.rotation.x = clampf(pivot.rotation.x, -PI / 2.0, PI / 2.0)
 		pivot.rotation.y += -event.screen_relative.x * ROT_SENSITIVITY
+
+	if event is InputEventMouseButton:
+		var cam_basis: Basis = global_transform.basis
+		var mouse_input = 0.0
+
+		if event.button_index == MouseButton.MOUSE_BUTTON_WHEEL_UP:
+			mouse_input = 1.0
+		if event.button_index == MouseButton.MOUSE_BUTTON_WHEEL_DOWN:
+			mouse_input = -1.0
+
+		var mouse_dir = cam_basis.z * mouse_input
+		global_position -= mouse_dir

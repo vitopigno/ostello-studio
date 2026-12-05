@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://c1clmh7r8sc26" path="res://scenes/interface/interface.gd" id="1_jrra2"]
 [ext_resource type="Script" uid="uid://ddchs2cequtpe" path="res://scenes/interface/graph_edit.gd" id="2_7i0gs"]
 [ext_resource type="PackedScene" uid="uid://cx5ttvo8mg86" path="res://scenes/world/world.tscn" id="2_imcys"]
+[ext_resource type="Texture2D" uid="uid://bj7ed1ooyf6n4" path="res://assets/textures/new_project.svg" id="2_p1uyo"]
 [ext_resource type="PackedScene" uid="uid://bluaoior4b773" path="res://entities/nodes/takeoff/takeoff_node.tscn" id="2_ubrc0"]
 [ext_resource type="PackedScene" uid="uid://dijauc3c70qgl" path="res://entities/nodes/land/land_node.tscn" id="3_8uj4h"]
-[ext_resource type="PackedScene" uid="uid://hghudkkvit8p" path="res://entities/nodes/wait/wait_node.tscn" id="3_qqekr"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_372rn"]
-bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+[ext_resource type="PackedScene" uid="uid://hghudkkvit8p" path="res://entities/nodes/delay/delay_node.tscn" id="3_qqekr"]
+[ext_resource type="Texture2D" uid="uid://dqlv824jsbh1i" path="res://assets/textures/open_project.svg" id="3_rpds0"]
+[ext_resource type="Texture2D" uid="uid://u0mmfy2ypx4m" path="res://assets/textures/start_project.svg" id="4_ht85w"]
+[ext_resource type="Texture2D" uid="uid://bb31mnolci8uv" path="res://assets/textures/stop_project.svg" id="5_d414v"]
+[ext_resource type="Texture2D" uid="uid://285h8wni7s8g" path="res://assets/textures/about.svg" id="6_bqrpn"]
+[ext_resource type="Texture2D" uid="uid://b4reheojnei2t" path="res://assets/textures/no_camera.svg" id="12_bqrpn"]
+[ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/logo_strip.png" id="12_d414v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttysw"]
 content_margin_left = 4.0
@@ -16,6 +20,75 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 5.0
 bg_color = Color(0.56078434, 0.5803922, 0.77254903, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_372rn"]
+bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_372rn"]
+atlas = ExtResource("12_d414v")
+region = Rect2(0, 0, 128, 0)
+
+[sub_resource type="Animation" id="Animation_d414v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 128, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bqrpn"]
+resource_name = "logo"
+length = 3.0000000000000004
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 128, 0), Rect2(128, 0, 128, 0), Rect2(256, 0, 128, 0), Rect2(384, 0, 128, 0), Rect2(512, 0, 128, 0), Rect2(640, 0, 128, 0), Rect2(768, 0, 128, 0), Rect2(896, 0, 128, 0), Rect2(1024, 0, 128, 0), Rect2(1152, 0, 128, 0), Rect2(1280, 0, 128, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(0.5, 2, 2, 2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 5), Vector2(0, 0), Vector2(0, 5), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8lp7k"]
+_data = {
+&"RESET": SubResource("Animation_d414v"),
+&"logo": SubResource("Animation_bqrpn")
+}
 
 [node name="Interface" type="Control" unique_id=1499474540]
 layout_mode = 3
@@ -28,49 +101,86 @@ script = ExtResource("1_jrra2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1986215183]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1851532652]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=383578875]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1851532652]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NewProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1276995642]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = ExtResource("2_p1uyo")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OpenProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=663411756]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = ExtResource("3_rpds0")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Seperator" type="Control" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=696490463]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=123840457]
+[node name="StartProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=567791488]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-text = "File"
+texture_normal = ExtResource("4_ht85w")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=118667091]
+[node name="StopProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1895138403]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-text = "File"
+texture_normal = ExtResource("5_d414v")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AboutButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=153718899]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 10
+texture_normal = ExtResource("6_bqrpn")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=1665911083]
 layout_mode = 2
 size_flags_vertical = 3
-split_offsets = PackedInt32Array(-16, -76)
-split_offset = -16
+split_offsets = PackedInt32Array(-300)
+split_offset = -300
 
-[node name="NodesPanel" type="Panel" parent="VBoxContainer/HSplitContainer" unique_id=734053926]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.5
-theme_override_styles/panel = SubResource("StyleBoxFlat_372rn")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/NodesPanel" unique_id=1488787822]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="GraphEdit" type="GraphEdit" parent="VBoxContainer/HSplitContainer" unique_id=305558280]
-unique_name_in_owner = true
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer/HSplitContainer" unique_id=1042636870]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
+split_offsets = PackedInt32Array(-3)
+split_offset = -3
+
+[node name="GraphEdit" type="GraphEdit" parent="VBoxContainer/HSplitContainer/VSplitContainer" unique_id=305558280]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
 theme_override_colors/grid_major = Color(1, 1, 0.9607843, 0.2)
 theme_override_colors/grid_minor = Color(1, 1, 0.9607843, 0.050980393)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ttysw")
@@ -82,20 +192,20 @@ show_minimap_button = false
 show_arrange_button = false
 script = ExtResource("2_7i0gs")
 
-[node name="TakeoffNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1220052554 instance=ExtResource("2_ubrc0")]
+[node name="TakeoffNode" parent="VBoxContainer/HSplitContainer/VSplitContainer/GraphEdit" unique_id=1220052554 instance=ExtResource("2_ubrc0")]
 layout_mode = 0
 mouse_filter = 1
 
-[node name="WaitNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1420549148 instance=ExtResource("3_qqekr")]
+[node name="WaitNode" parent="VBoxContainer/HSplitContainer/VSplitContainer/GraphEdit" unique_id=1420549148 instance=ExtResource("3_qqekr")]
 layout_mode = 0
 offset_left = 200.0
 offset_top = 2.0
 offset_right = 320.0
-offset_bottom = 122.0
+offset_bottom = 146.0
 mouse_filter = 1
 position_offset = Vector2(200, 2)
 
-[node name="LandNode" parent="VBoxContainer/HSplitContainer/GraphEdit" unique_id=1450394971 instance=ExtResource("3_8uj4h")]
+[node name="LandNode" parent="VBoxContainer/HSplitContainer/VSplitContainer/GraphEdit" unique_id=1450394971 instance=ExtResource("3_8uj4h")]
 layout_mode = 0
 offset_left = 399.0
 offset_top = 4.0
@@ -104,9 +214,28 @@ offset_bottom = 124.0
 mouse_filter = 1
 position_offset = Vector2(399, 4)
 
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer" unique_id=1643407026]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Nodes" type="ScrollContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer" unique_id=2076241537]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer/Nodes" unique_id=1443622920]
+layout_mode = 2
+
+[node name="Logs" type="ScrollContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer" unique_id=1507707338]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer/Logs" unique_id=1681225063]
+layout_mode = 2
+
 [node name="ViewPanel" type="Panel" parent="VBoxContainer/HSplitContainer" unique_id=849905742]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_372rn")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/ViewPanel" unique_id=1429674475]
@@ -117,18 +246,81 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer" unique_id=292511482]
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer" unique_id=1490589481]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+tabs_position = 1
+tab_focus_mode = 1
+
+[node name="World" type="SubViewportContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=292511482]
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
+metadata/_tab_index = 0
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/SubViewportContainer" unique_id=631267420]
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World" unique_id=631267420]
+handle_input_locally = false
 scaling_3d_scale = 2.0
-size = Vector2i(399, 310)
+size = Vector2i(300, 243)
 render_target_update_mode = 4
 
-[node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/SubViewportContainer/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]
+[node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]
+
+[node name="Camera" type="ColorRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=483548908]
+visible = false
+layout_mode = 2
+color = Color(0.56078434, 0.5803922, 0.77254903, 1)
+metadata/_tab_index = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/Camera" unique_id=685801401]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_bqrpn")
+expand_mode = 1
 
 [node name="Control" type="Control" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer" unique_id=1077321759]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Startup" type="ColorRect" parent="." unique_id=280148283]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2627451, 0.23137255, 1, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Startup" unique_id=38648262]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_372rn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Startup/TextureRect" unique_id=983129555]
+libraries/ = SubResource("AnimationLibrary_8lp7k")
+autoplay = &"logo"

@@ -1,12 +1,15 @@
 extends Control
 
+var udp = PacketPeerUDP.new()
+var connected = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	%GraphEdit/StartNode.set_slot(
-		0, false, 0, Color("fffff5"), true, 0, Color("fffff5")
-	)
+func _ready():
+	udp.connect_to_host("192.168.10.1", 8889)
 
-	%GraphEdit/EndNode.set_slot(
-		0, true, 0, Color("fffff5"), false, 0, Color("fffff5")
-	)
+func _process(_delta: float) -> void:
+	if !connected:
+		# Try to contact server
+		udp.put_packet("command".to_utf8_buffer())
+	if udp.get_available_packet_count() > 0:
+		print("Connected: %s" % udp.get_packet().get_string_from_utf8())
+		connected = true

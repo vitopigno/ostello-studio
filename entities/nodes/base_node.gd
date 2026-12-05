@@ -2,5 +2,8 @@ extends GraphNode
 
 
 const SLOT_COLOR: Color = Color("fffff5")
+const SLOT_COLOR_2: Color = Color("#433bff")
+
+const GRAPH_PORT_2: Texture2D = preload("res://assets/textures/graph_port_2.svg")
 
 var vars
