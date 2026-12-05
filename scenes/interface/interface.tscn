@@ -5,7 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://cx5ttvo8mg86" path="res://scenes/world/world.tscn" id="2_imcys"]
 [ext_resource type="Texture2D" uid="uid://bj7ed1ooyf6n4" path="res://assets/textures/new_project.svg" id="2_p1uyo"]
 [ext_resource type="PackedScene" uid="uid://bluaoior4b773" path="res://entities/nodes/takeoff/takeoff_node.tscn" id="2_ubrc0"]
+[ext_resource type="Texture2D" uid="uid://cg33g55u6da4o" path="res://assets/textures/header.svg" id="2_w73vj"]
+[ext_resource type="Script" uid="uid://0mxt4o2t73rp" path="res://scripts/custom_resources/modulated_texture/modulated_texture.gd" id="3_8lp7k"]
 [ext_resource type="PackedScene" uid="uid://dijauc3c70qgl" path="res://entities/nodes/land/land_node.tscn" id="3_8uj4h"]
+[ext_resource type="FontFile" uid="uid://cwsd16vxkc01v" path="res://assets/fonts/roboto_italic.ttf" id="3_7502p"]
 [ext_resource type="PackedScene" uid="uid://hghudkkvit8p" path="res://entities/nodes/delay/delay_node.tscn" id="3_qqekr"]
 [ext_resource type="Texture2D" uid="uid://dqlv824jsbh1i" path="res://assets/textures/open_project.svg" id="3_rpds0"]
 [ext_resource type="Texture2D" uid="uid://u0mmfy2ypx4m" path="res://assets/textures/start_project.svg" id="4_ht85w"]
@@ -14,6 +17,95 @@
 [ext_resource type="Texture2D" uid="uid://b4reheojnei2t" path="res://assets/textures/no_camera.svg" id="12_bqrpn"]
 [ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/logo_strip.png" id="12_d414v"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nno78"]
+bg_color = Color(0.2627451, 0.23137255, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_372rn"]
+font = ExtResource("3_7502p")
+font_size = 8
+
+[sub_resource type="Texture2D" id="Texture2D_bqrpn"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("2_p1uyo")
+modulate = Color(1, 1, 0.9607843, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_w73vj"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("2_p1uyo")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_8lp7k"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("3_rpds0")
+modulate = Color(1, 1, 0.9607843, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_7502p"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("3_rpds0")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_nmvdt"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("4_ht85w")
+modulate = Color(1, 1, 0.9607843, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_hp51n"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("4_ht85w")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_5oqyn"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("5_d414v")
+modulate = Color(1, 1, 0.9607843, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_inhj0"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("5_d414v")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_0xehy"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("6_bqrpn")
+modulate = Color(1, 1, 0.9607843, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_reqmm"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("6_bqrpn")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttysw"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -21,8 +113,28 @@ content_margin_right = 4.0
 content_margin_bottom = 5.0
 bg_color = Color(0.56078434, 0.5803922, 0.77254903, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7502p"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_372rn"]
 bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+
+[sub_resource type="Gradient" id="Gradient_w73vj"]
+colors = PackedColorArray(0.2627451, 0.23137255, 1, 1, 0.2627451, 0.23137255, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_372rn"]
+gradient = SubResource("Gradient_w73vj")
+width = 1
+fill_to = Vector2(0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_372rn"]
 atlas = ExtResource("12_d414v")
@@ -66,10 +178,10 @@ tracks/0/path = NodePath(".:texture:region")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 2, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(0, 0, 128, 0), Rect2(128, 0, 128, 0), Rect2(256, 0, 128, 0), Rect2(384, 0, 128, 0), Rect2(512, 0, 128, 0), Rect2(640, 0, 128, 0), Rect2(768, 0, 128, 0), Rect2(896, 0, 128, 0), Rect2(1024, 0, 128, 0), Rect2(1152, 0, 128, 0), Rect2(1280, 0, 128, 0)]
+"values": [Rect2(0, 0, 128, 0), Rect2(0, 0, 128, 0), Rect2(128, 0, 128, 0), Rect2(256, 0, 128, 0), Rect2(384, 0, 128, 0), Rect2(512, 0, 128, 0), Rect2(640, 0, 128, 0), Rect2(768, 0, 128, 0), Rect2(896, 0, 128, 0), Rect2(1024, 0, 128, 0), Rect2(1152, 0, 128, 0), Rect2(1280, 0, 128, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -112,54 +224,98 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=383578875]
+[node name="Header" type="Panel" parent="VBoxContainer" unique_id=1570742722]
+custom_minimum_size = Vector2(0, 85)
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 15
+theme_override_styles/panel = SubResource("StyleBoxFlat_nno78")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1851532652]
-layout_mode = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Header" unique_id=1851532652]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="NewProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1276995642]
+[node name="Header" type="TextureRect" parent="VBoxContainer/Header/HBoxContainer" unique_id=991194191]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+texture = ExtResource("2_w73vj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/Header/HBoxContainer/Header" unique_id=9200486]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v 0.0.1"
+label_settings = SubResource("LabelSettings_372rn")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Seperator" type="Control" parent="VBoxContainer/Header/HBoxContainer" unique_id=696490463]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="NewProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=1276995642]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-texture_normal = ExtResource("2_p1uyo")
+texture_normal = SubResource("Texture2D_bqrpn")
+texture_pressed = SubResource("Texture2D_bqrpn")
+texture_hover = SubResource("Texture2D_w73vj")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="OpenProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=663411756]
+[node name="OpenProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=663411756]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-texture_normal = ExtResource("3_rpds0")
+texture_normal = SubResource("Texture2D_8lp7k")
+texture_pressed = SubResource("Texture2D_8lp7k")
+texture_hover = SubResource("Texture2D_7502p")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Seperator" type="Control" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=696490463]
-custom_minimum_size = Vector2(60, 0)
+[node name="Seperator2" type="Control" parent="VBoxContainer/Header/HBoxContainer" unique_id=1157911139]
+custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="StartProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=567791488]
+[node name="StartProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=567791488]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-texture_normal = ExtResource("4_ht85w")
+texture_normal = SubResource("Texture2D_nmvdt")
+texture_pressed = SubResource("Texture2D_nmvdt")
+texture_hover = SubResource("Texture2D_hp51n")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="StopProjectButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=1895138403]
+[node name="StopProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=1895138403]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-texture_normal = ExtResource("5_d414v")
+texture_normal = SubResource("Texture2D_5oqyn")
+texture_pressed = SubResource("Texture2D_5oqyn")
+texture_hover = SubResource("Texture2D_inhj0")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="AboutButton" type="TextureButton" parent="VBoxContainer/MarginContainer/HBoxContainer" unique_id=153718899]
+[node name="AboutButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=153718899]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_horizontal = 10
-texture_normal = ExtResource("6_bqrpn")
+texture_normal = SubResource("Texture2D_0xehy")
+texture_pressed = SubResource("Texture2D_0xehy")
+texture_hover = SubResource("Texture2D_reqmm")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -184,6 +340,7 @@ size_flags_stretch_ratio = 3.0
 theme_override_colors/grid_major = Color(1, 1, 0.9607843, 0.2)
 theme_override_colors/grid_minor = Color(1, 1, 0.9607843, 0.050980393)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ttysw")
+theme_override_styles/menu_panel = SubResource("StyleBoxFlat_7502p")
 snapping_distance = 10
 right_disconnects = true
 minimap_enabled = false
@@ -253,19 +410,37 @@ current_tab = 0
 tabs_position = 1
 tab_focus_mode = 1
 
-[node name="World" type="SubViewportContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=292511482]
+[node name="World" type="Control" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=842855696]
 layout_mode = 2
-size_flags_vertical = 3
-stretch = true
 metadata/_tab_index = 0
 
-[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World" unique_id=631267420]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World" unique_id=292511482]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World/SubViewportContainer" unique_id=631267420]
 handle_input_locally = false
 scaling_3d_scale = 2.0
 size = Vector2i(300, 243)
 render_target_update_mode = 4
 
-[node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]
+[node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World/SubViewportContainer/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]
+
+[node name="Fade" type="TextureRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World" unique_id=488143]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_372rn")
+expand_mode = 1
 
 [node name="Camera" type="ColorRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=483548908]
 visible = false

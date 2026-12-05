@@ -1,0 +1,6 @@
+In order of priority:
+• Node save and load (also add save icon)
+• Play/stop with internal simulation (add land confirm when stopping)
+• Drone UDP connection, real-time control
+• Drone status
+• Drone camera feed

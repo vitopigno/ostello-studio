@@ -14,7 +14,3 @@ func _ready() -> void:
 	)
 
 	$SpinBox.get_line_edit().focus_mode = FocusMode.FOCUS_CLICK
-
-
-func _on_edit_button_pressed() -> void:
-	print("test")
