@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ddchs2cequtpe" path="res://scenes/interface/graph_edit.gd" id="2_7i0gs"]
 [ext_resource type="PackedScene" uid="uid://cx5ttvo8mg86" path="res://scenes/world/world.tscn" id="2_imcys"]
 [ext_resource type="Texture2D" uid="uid://bj7ed1ooyf6n4" path="res://assets/textures/new_project.svg" id="2_p1uyo"]
-[ext_resource type="Texture2D" uid="uid://cg33g55u6da4o" path="res://assets/textures/header.svg" id="2_w73vj"]
+[ext_resource type="Texture2D" uid="uid://cg33g55u6da4o" path="res://assets/textures/branding/header.svg" id="2_w73vj"]
 [ext_resource type="Script" uid="uid://0mxt4o2t73rp" path="res://scripts/custom_resources/modulated_texture/modulated_texture.gd" id="3_8lp7k"]
 [ext_resource type="FontFile" uid="uid://cwsd16vxkc01v" path="res://assets/fonts/roboto_italic.ttf" id="3_7502p"]
 [ext_resource type="Texture2D" uid="uid://dqlv824jsbh1i" path="res://assets/textures/open_project.svg" id="3_rpds0"]
@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://285h8wni7s8g" path="res://assets/textures/about.svg" id="6_bqrpn"]
 [ext_resource type="Texture2D" uid="uid://b1jkiy5okkr7c" path="res://assets/textures/save_project.svg" id="7_nmvdt"]
 [ext_resource type="Texture2D" uid="uid://b4reheojnei2t" path="res://assets/textures/no_camera.svg" id="12_bqrpn"]
-[ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/logo_strip.png" id="12_d414v"]
+[ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/branding/logo_strip.png" id="12_d414v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nno78"]
 bg_color = Color(0.2627451, 0.23137255, 1, 1)
