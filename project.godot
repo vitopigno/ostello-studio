@@ -12,6 +12,8 @@ config_version=5
 
 config/name="OsTello Studio"
 run/main_scene="uid://uucbbkkjmw1q"
+config/use_custom_user_dir=true
+config/custom_user_dir_name=".ostello_studio"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0.2627451, 0.23137255, 1, 1)

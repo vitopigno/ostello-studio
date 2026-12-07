@@ -37,10 +37,11 @@ texture = ExtResource("3_1ufli")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SpinBox" type="SpinBox" parent="." index="2" unique_id=1490627959]
+[node name="TimeBox" type="SpinBox" parent="." index="2" unique_id=1490627959]
 layout_mode = 2
 max_value = 15.0
 step = 0.1
-value = 1.0
 suffix = "s"
 select_all_on_focus = true
+
+[connection signal="value_changed" from="TimeBox" to="." method="_on_time_box_value_changed"]
