@@ -1,5 +1,5 @@
 In order of priority:
-• Node save and load (also add save icon) (1/2)
+• (DONE) Node save and load (also add save icon)
 • Add/delete nodes
 • Play/stop with internal simulation (add land confirm when stopping)
 • Drone UDP connection, real-time control

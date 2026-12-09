@@ -1,7 +1,7 @@
 extends GraphEdit
 
 
-const SAVE_FILE: String = "user://save.json"
+const BLANK_PROJECT: String = "res://assets/blank.tello"
 
 
 func _ready() -> void:
@@ -9,11 +9,9 @@ func _ready() -> void:
 	#connection_to_empty.connect(_on_connection_to_empty)
 	disconnection_request.connect(_on_disconnection_request)
 
-	load_save()
 
-
-func store_save() -> void:
-	var save_graph: FileAccess = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
+func save_project(file_path: String) -> void:
+	var save_graph: FileAccess = FileAccess.open(file_path, FileAccess.WRITE)
 
 	var node_data: Array[Dictionary] = []
 
@@ -34,29 +32,26 @@ func store_save() -> void:
 	save_graph.store_string(JSON.stringify(data))
 
 
-func load_save() -> void:
-	if not FileAccess.file_exists(SAVE_FILE):
+func load_project(file_path: String) -> void:
+	if not FileAccess.file_exists(file_path):
 		print("No save file found.")
 		return
 
-	var save_graph: FileAccess = FileAccess.open(SAVE_FILE, FileAccess.READ)
+	_clear_graph()
 
-	# clear graphedit
-	for c in get_children():
-		if c is GraphNode:
-			c.free()
-
+	var save_graph: FileAccess = FileAccess.open(file_path, FileAccess.READ)
 	var save_data: Dictionary = JSON.parse_string(save_graph.get_as_text())
 
 	for node: Dictionary in save_data.get("nodes", []):
-		var graph_node_instance = load("res://entities/nodes/%s/%s_node.tscn" % [
-			node.type, node.type
-		]).instantiate()
-		#graph_node_instance.set_size(Vector2(float(node["size_x"]), float(node["size_y"])))
-		graph_node_instance.data = node.data
-		add_child(graph_node_instance)
-		graph_node_instance.name = node.name
-		graph_node_instance.position_offset = Vector2(node.offset_x, node.offset_y)
+		var new_graph_node: GraphNode = _load_node(node.type)
+		new_graph_node.data = node.data
+		# NOTE: In case we'll have text boxes or other resizable nodes.
+		#new_graph_node.set_size(Vector2(float(node["size_x"]), float(node["size_y"])))
+
+		add_child(new_graph_node)
+
+		new_graph_node.name = node.name
+		new_graph_node.position_offset = Vector2(node.offset_x, node.offset_y)
 
 	for conn: Dictionary in save_data.get("connections", []):
 		connect_node(conn.from_node, conn.from_port, conn.to_node, conn.to_port)
@@ -78,6 +73,20 @@ func get_connection_list_from_port(node: StringName, port: int) -> Array[Diction
 			dict["type"] = "right"
 			result.push_back(dict)
 	return result
+
+
+func _load_node(node_type: StringName) -> GraphNode:
+	return load("res://entities/nodes/%s/%s_node.tscn" % [
+			node_type, node_type
+	]).instantiate()
+
+
+func _clear_graph() -> void:
+	for c: Node in get_children():
+		if c is GraphNode:
+			c.free()
+
+	clear_connections()
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:

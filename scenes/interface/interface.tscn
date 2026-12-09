@@ -40,22 +40,6 @@ base_texture = ExtResource("2_p1uyo")
 modulate = Color(0.56078434, 0.5803922, 0.77254903, 1)
 metadata/_custom_type_script = "uid://0mxt4o2t73rp"
 
-[sub_resource type="Texture2D" id="Texture2D_8lp7k"]
-resource_local_to_scene = false
-resource_name = ""
-script = ExtResource("3_8lp7k")
-base_texture = ExtResource("3_rpds0")
-modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
-metadata/_custom_type_script = "uid://0mxt4o2t73rp"
-
-[sub_resource type="Texture2D" id="Texture2D_7502p"]
-resource_local_to_scene = false
-resource_name = ""
-script = ExtResource("3_8lp7k")
-base_texture = ExtResource("3_rpds0")
-modulate = Color(0.56078434, 0.5803922, 0.77254903, 1)
-metadata/_custom_type_script = "uid://0mxt4o2t73rp"
-
 [sub_resource type="Texture2D" id="Texture2D_vxfjq"]
 resource_local_to_scene = false
 resource_name = ""
@@ -69,6 +53,22 @@ resource_local_to_scene = false
 resource_name = ""
 script = ExtResource("3_8lp7k")
 base_texture = ExtResource("7_nmvdt")
+modulate = Color(0.56078434, 0.5803922, 0.77254903, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_8lp7k"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("3_rpds0")
+modulate = Color(0.07450981, 0.078431375, 0.34117648, 1)
+metadata/_custom_type_script = "uid://0mxt4o2t73rp"
+
+[sub_resource type="Texture2D" id="Texture2D_7502p"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("3_8lp7k")
+base_texture = ExtResource("3_rpds0")
 modulate = Color(0.56078434, 0.5803922, 0.77254903, 1)
 metadata/_custom_type_script = "uid://0mxt4o2t73rp"
 
@@ -292,21 +292,21 @@ texture_hover = SubResource("Texture2D_w73vj")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="OpenProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=663411756]
-custom_minimum_size = Vector2(60, 60)
-layout_mode = 2
-texture_normal = SubResource("Texture2D_8lp7k")
-texture_pressed = SubResource("Texture2D_8lp7k")
-texture_hover = SubResource("Texture2D_7502p")
-ignore_texture_size = true
-stretch_mode = 5
-
 [node name="SaveProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=1838841299]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 texture_normal = SubResource("Texture2D_vxfjq")
 texture_pressed = SubResource("Texture2D_vxfjq")
 texture_hover = SubResource("Texture2D_2wx85")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OpenProjectButton" type="TextureButton" parent="VBoxContainer/Header/HBoxContainer" unique_id=663411756]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = SubResource("Texture2D_8lp7k")
+texture_pressed = SubResource("Texture2D_8lp7k")
+texture_hover = SubResource("Texture2D_7502p")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -470,6 +470,13 @@ expand_mode = 1
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="FileDialog" type="FileDialog" parent="." unique_id=824059854]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.tello")
+use_native_dialog = true
+
 [node name="Startup" type="ColorRect" parent="." unique_id=280148283]
 visible = false
 layout_mode = 1
@@ -502,3 +509,7 @@ stretch_mode = 5
 libraries/ = SubResource("AnimationLibrary_8lp7k")
 autoplay = &"logo"
 speed_scale = 1.5
+
+[connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/NewProjectButton" to="." method="_on_new_project_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/SaveProjectButton" to="." method="_on_save_project_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/OpenProjectButton" to="." method="_on_open_project_button_pressed"]

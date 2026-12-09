@@ -1,15 +1,43 @@
 extends Control
 
-var udp = PacketPeerUDP.new()
-var connected = false
 
-func _ready():
-	udp.connect_to_host("192.168.10.1", 8889)
+var _is_saving: bool = false
+var _save_path: String = ""
 
-func _process(_delta: float) -> void:
-	if !connected:
-		# Try to contact server
-		udp.put_packet("command".to_utf8_buffer())
-	if udp.get_available_packet_count() > 0:
-		print("Connected: %s" % udp.get_packet().get_string_from_utf8())
-		connected = true
+@onready var graph_edit: GraphEdit = %GraphEdit
+@onready var file_dialog: FileDialog = $FileDialog
+
+
+func _ready() -> void:
+	file_dialog.file_selected.connect(_on_file_selected)
+
+	graph_edit.load_project(graph_edit.BLANK_PROJECT)
+
+
+func _on_new_project_button_pressed() -> void:
+	graph_edit.load_project(graph_edit.BLANK_PROJECT)
+	_save_path = ""
+
+
+func _on_open_project_button_pressed() -> void:
+	_is_saving = false
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.popup_centered()
+
+
+func _on_save_project_button_pressed() -> void:
+	if _save_path.is_empty():
+		_is_saving = true
+		file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+		file_dialog.popup_centered()
+	else:
+		graph_edit.save_project(_save_path)
+
+
+func _on_file_selected(path: String) -> void:
+	if _is_saving:
+		graph_edit.save_project(path)
+	else:
+		graph_edit.load_project(path)
+
+	_save_path = path
