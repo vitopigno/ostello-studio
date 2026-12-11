@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b1jkiy5okkr7c" path="res://assets/textures/save_project.svg" id="7_nmvdt"]
 [ext_resource type="Texture2D" uid="uid://b4reheojnei2t" path="res://assets/textures/no_camera.svg" id="12_bqrpn"]
 [ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/branding/logo_strip.png" id="12_d414v"]
+[ext_resource type="PackedScene" uid="uid://fp3c24h4at0x" path="res://scenes/interface/nodes_list/nodes.tscn" id="12_w73vj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nno78"]
 bg_color = Color(0.2627451, 0.23137255, 1, 1)
@@ -180,6 +181,42 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:self_modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
 
 [sub_resource type="Animation" id="Animation_bqrpn"]
 resource_name = "logo"
@@ -208,6 +245,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(0.5, 2, 2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 5), Vector2(0, 0), Vector2(0, 5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8lp7k"]
@@ -378,11 +439,7 @@ size_flags_vertical = 3
 current_tab = 0
 tab_focus_mode = 1
 
-[node name="Nodes" type="ScrollContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer" unique_id=2076241537]
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer/Nodes" unique_id=1443622920]
+[node name="Nodes" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer" unique_id=294094028 instance=ExtResource("12_w73vj")]
 layout_mode = 2
 
 [node name="Logs" type="ScrollContainer" parent="VBoxContainer/HSplitContainer/VSplitContainer/TabContainer" unique_id=1507707338]
@@ -507,7 +564,6 @@ stretch_mode = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Startup/Icon" unique_id=983129555]
 libraries/ = SubResource("AnimationLibrary_8lp7k")
-autoplay = &"logo"
 speed_scale = 1.5
 
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/NewProjectButton" to="." method="_on_new_project_button_pressed"]

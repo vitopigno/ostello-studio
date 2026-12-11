@@ -8,6 +8,7 @@ func _ready() -> void:
 	connection_request.connect(_on_connection_request)
 	#connection_to_empty.connect(_on_connection_to_empty)
 	disconnection_request.connect(_on_disconnection_request)
+	delete_nodes_request.connect(_on_delete_nodes_request)
 
 
 func save_project(file_path: String) -> void:
@@ -90,8 +91,22 @@ func _clear_graph() -> void:
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+	# Only allow single connections (eg. a node can only connect to one other node,
+	# but a node can receive multiple connections).
+	for conn: Dictionary in get_connection_list_from_port(from_node, from_port):
+		if conn.type == "left":
+			return
+
 	connect_node(from_node, from_port, to_node, to_port)
 
 
 func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
 	disconnect_node(from_node, from_port, to_node, to_port)
+
+
+func _on_delete_nodes_request(nodes: Array[StringName]) -> void:
+	# Takeoff and Land nodes cannot be deleted.
+	for node: StringName in nodes:
+		if node in ["TakeoffNode"]:
+			continue
+		get_node(NodePath(node)).queue_free()

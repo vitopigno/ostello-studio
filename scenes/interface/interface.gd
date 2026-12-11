@@ -13,6 +13,9 @@ func _ready() -> void:
 
 	graph_edit.load_project(graph_edit.BLANK_PROJECT)
 
+	if not OS.has_feature("editor"):
+		$Startup/Icon/AnimationPlayer.play(&"logo")
+
 
 func _on_new_project_button_pressed() -> void:
 	graph_edit.load_project(graph_edit.BLANK_PROJECT)

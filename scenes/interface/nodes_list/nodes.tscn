@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://fp3c24h4at0x"]
+
+[ext_resource type="Script" uid="uid://cjwskkvvcryfv" path="res://scenes/interface/nodes_list/nodes.gd" id="1_o1nlf"]
+[ext_resource type="FontFile" uid="uid://cg3yk0qm3qwd1" path="res://assets/fonts/roboto_bold.ttf" id="2_o1nlf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvcni"]
+bg_color = Color(0.56078434, 0.5803922, 0.77254903, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_111r1"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.56078434, 0.5803922, 0.77254903, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yvcni"]
+font = ExtResource("2_o1nlf")
+font_size = 25
+font_color = Color(0.2627451, 0.23137255, 1, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_y5yf2"]
+color = Color(0.2627451, 0.23137255, 1, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1nlf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2627451, 0.23137255, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uemq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Nodes" type="Panel" unique_id=808618436]
+offset_right = 500.0
+offset_bottom = 350.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yvcni")
+script = ExtResource("1_o1nlf")
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1867566652]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_111r1")
+
+[node name="NodesContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2109928164]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HeaderTemplate" type="HBoxContainer" parent="ScrollContainer/NodesContainer" unique_id=185345]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Header" type="Label" parent="ScrollContainer/NodesContainer/HeaderTemplate" unique_id=1971812694]
+layout_mode = 2
+text = "HEADER"
+label_settings = SubResource("LabelSettings_yvcni")
+
+[node name="Line" type="Panel" parent="ScrollContainer/NodesContainer/HeaderTemplate" unique_id=2044827838]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxLine_y5yf2")
+
+[node name="GridTemplate" type="GridContainer" parent="ScrollContainer/NodesContainer" unique_id=1347480246]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+columns = 5
+
+[node name="NodeButtonTemplate" type="Button" parent="ScrollContainer/NodesContainer" unique_id=1979620864]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 0.9607843, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 0.9607843, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 0.9607843, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9607843, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.9607843, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_o1nlf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_o1nlf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1uemq")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_o1nlf")
+text = "Test"
