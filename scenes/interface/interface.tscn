@@ -16,6 +16,34 @@
 [ext_resource type="Texture2D" uid="uid://dqviedkxdu1qv" path="res://assets/textures/branding/logo_strip.png" id="12_d414v"]
 [ext_resource type="PackedScene" uid="uid://fp3c24h4at0x" path="res://scenes/interface/nodes_list/nodes.tscn" id="12_w73vj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w73vj"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2627451, 0.23137255, 1, 1)
+border_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nmvdt"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07450981, 0.078431375, 0.34117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.2627451, 0.23137255, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="Theme" id="Theme_w73vj"]
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_w73vj")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_w73vj")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_nmvdt")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nno78"]
 bg_color = Color(0.2627451, 0.23137255, 1, 1)
 corner_radius_top_left = 5
@@ -284,6 +312,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_w73vj")
 script = ExtResource("1_jrra2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1986215183]
@@ -504,7 +533,7 @@ expand_mode = 1
 [node name="Camera" type="ColorRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer" unique_id=483548908]
 visible = false
 layout_mode = 2
-color = Color(0.56078434, 0.5803922, 0.77254903, 1)
+color = Color(0.2627451, 0.22745098, 1, 1)
 metadata/_tab_index = 1
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/Camera" unique_id=685801401]
@@ -569,3 +598,4 @@ speed_scale = 1.5
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/NewProjectButton" to="." method="_on_new_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/SaveProjectButton" to="." method="_on_save_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/OpenProjectButton" to="." method="_on_open_project_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/StartProjectButton" to="." method="_on_start_project_button_pressed"]

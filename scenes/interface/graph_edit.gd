@@ -1,7 +1,7 @@
 extends GraphEdit
 
 
-const BLANK_PROJECT: String = "res://assets/blank.tello"
+const BLANK_PROJECT: String = "res://assets/blank2.tello"
 
 
 func _ready() -> void:
@@ -58,7 +58,31 @@ func load_project(file_path: String) -> void:
 		connect_node(conn.from_node, conn.from_port, conn.to_node, conn.to_port)
 
 
-func get_connection_list_from_port(node: StringName, port: int) -> Array[Dictionary]:
+func run_project() -> void:
+	var nodes: Array[GraphNode] = [get_node("TakeoffNode")]
+
+	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+
+	while not nodes.is_empty():
+		var node: GraphNode = nodes.pop_front()
+
+		node.selected = true
+		await node.execute()
+
+		for conn: Dictionary in _get_connection_list_from_port(node.name, 0):
+			if conn.type == "left":
+				nodes.push_back(get_node(NodePath(conn.node)))
+				break
+
+	# Bring state back to normal.
+	for child: Control in get_children():
+		if child is GraphNode:
+			child.selected = false
+
+	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
+
+
+func _get_connection_list_from_port(node: StringName, port: int) -> Array[Dictionary]:
 	var node_connections: Array[Dictionary] = get_connection_list_from_node(node)
 	var result: Array[Dictionary] = []
 	for connection in node_connections:
@@ -93,7 +117,7 @@ func _clear_graph() -> void:
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
 	# Only allow single connections (eg. a node can only connect to one other node,
 	# but a node can receive multiple connections).
-	for conn: Dictionary in get_connection_list_from_port(from_node, from_port):
+	for conn: Dictionary in _get_connection_list_from_port(from_node, from_port):
 		if conn.type == "left":
 			return
 

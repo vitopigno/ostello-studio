@@ -9,3 +9,10 @@ func _ready() -> void:
 		true, 0, SLOT_COLOR,
 		null, GRAPH_PORT_2
 	)
+
+
+func execute() -> void:
+	await super.execute()
+
+	#Tello.send_command("command")
+	Tello.send_command("takeoff")

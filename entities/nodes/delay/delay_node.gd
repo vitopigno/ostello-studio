@@ -19,5 +19,11 @@ func _ready() -> void:
 	$TimeBox.value = data.get("delay", 1.0)
 
 
+func execute() -> void:
+	super.execute()
+
+	await get_tree().create_timer($TimeBox.value).timeout
+
+
 func _on_time_box_value_changed(value: float) -> void:
 	data.delay = value

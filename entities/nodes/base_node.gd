@@ -12,3 +12,7 @@ var data: Dictionary = {}
 
 func _ready() -> void:
 	type = scene_file_path.split("/")[-2]
+
+
+func execute() -> void:
+	await get_tree().create_timer(0.5).timeout

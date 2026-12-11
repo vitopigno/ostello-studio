@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _add_node(type: StringName) -> void:
-	var graph_edit: GraphEdit = get_node("../../GraphEdit")
+	var graph_edit: GraphEdit = get_tree().current_scene.graph_edit
 	var new_graph_node: GraphNode = graph_edit._load_node(type)
 	graph_edit.add_child(new_graph_node)
 	new_graph_node.position_offset = (graph_edit.scroll_offset + graph_edit.size / 2.0

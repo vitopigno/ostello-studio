@@ -44,3 +44,7 @@ func _on_file_selected(path: String) -> void:
 		graph_edit.load_project(path)
 
 	_save_path = path
+
+
+func _on_start_project_button_pressed() -> void:
+	graph_edit.run_project()
