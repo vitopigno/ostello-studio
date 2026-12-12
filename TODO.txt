@@ -1,9 +1,8 @@
 In order of priority:
 • (DONE) Node save and load
 • (DONE) Add/delete nodes
-• Play/stop with internal simulation (add land confirm when stopping)
-• Drone UDP connection (with logging window)
+• Play/stop with internal simulation (add land confirm when stopping) (1/2)
+• Drone UDP connection (with logging window) (1/2)
 • Drone status
 • Drone camera feed
-• Drone real-time control
 • Pre-made animations/function groups

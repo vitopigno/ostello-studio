@@ -6,6 +6,7 @@ var _save_path: String = ""
 
 @onready var graph_edit: GraphEdit = %GraphEdit
 @onready var file_dialog: FileDialog = $FileDialog
+@onready var drone: Node3D = %World/Drone
 
 
 func _ready() -> void:
@@ -48,3 +49,7 @@ func _on_file_selected(path: String) -> void:
 
 func _on_start_project_button_pressed() -> void:
 	graph_edit.run_project()
+
+
+func _on_connect_button_pressed() -> void:
+	Tello.try_connection()

@@ -12,8 +12,9 @@ func _ready() -> void:
 
 
 func execute() -> void:
-	print("test")
+	get_tree().current_scene.drone.target_position.y = 0.0
 
-	await super.execute()
-
-	Tello.send_command("land")
+	if Tello.has_connection:
+		await Tello.send_command("land")
+	else:
+		await get_tree().create_timer(1.0).timeout

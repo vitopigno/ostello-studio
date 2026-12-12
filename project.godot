@@ -18,7 +18,6 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0.2627451, 0.23137255, 1, 1)
 boot_splash/show_image=false
-boot_splash/stretch_mode=0
 config/icon="res://icon.svg"
 
 [autoload]

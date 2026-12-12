@@ -2,8 +2,9 @@ extends Panel
 
 
 const NODES: Dictionary[String, Array] = {
-	"BASE": ["land"],
-	"TIME": ["delay"]
+	"BASE": ["land", "input"],
+	"MOVEMENT": ["move", "rotate"],
+	"TIME": ["delay"],
 }
 
 

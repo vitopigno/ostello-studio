@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://d02gjce5a5tc2" path="res://scenes/world/grid.gdshader" id="1_dphjl"]
 [ext_resource type="Material" uid="uid://brfjnhgcwd1yh" path="res://assets/materials/drone_color.tres" id="2_1fp7r"]
+[ext_resource type="Script" uid="uid://cl3alqj46nfse" path="res://scenes/world/drone.gd" id="2_v5dby"]
 [ext_resource type="Material" uid="uid://bfl3ultaveqw7" path="res://assets/materials/drone_body.tres" id="3_6m72w"]
 [ext_resource type="Script" uid="uid://coy063ld7146u" path="res://scenes/world/camera.gd" id="4_6m72w"]
 
@@ -20,19 +21,29 @@ fog_depth_end = 772.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nno78"]
 render_priority = 0
 shader = ExtResource("1_dphjl")
-shader_parameter/grid_color = Color(1, 1, 1, 1)
-shader_parameter/grid_size = 2.0
-shader_parameter/line_width = 0.05
+shader_parameter/grid_color = Color(1, 1, 0.9607843, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.025
 shader_parameter/base_opacity = 0.250000011875
 shader_parameter/highlight_pos = Vector3(0, 0, 0)
-shader_parameter/highlight_radius = 4.0
+shader_parameter/highlight_radius = 2.0
 shader_parameter/highlight_opacity = 1.0
-shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_color = Color(1, 1, 0.9607843, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_372rn"]
 material = SubResource("ShaderMaterial_nno78")
 size = Vector2(1000, 1000)
 orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nno78"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0.9607843, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_372rn"]
+material = SubResource("StandardMaterial3D_nno78")
+top_radius = 0.125
+bottom_radius = 0.125
+height = 0.001
 
 [sub_resource type="Animation" id="Animation_dphjl"]
 resource_name = "Fly"
@@ -248,7 +259,12 @@ environment = SubResource("Environment_372rn")
 [node name="Grid" type="MeshInstance3D" parent="." unique_id=60378446]
 mesh = SubResource("QuadMesh_372rn")
 
+[node name="Start" type="MeshInstance3D" parent="." unique_id=878612242]
+mesh = SubResource("CylinderMesh_372rn")
+
 [node name="Drone" type="Node3D" parent="." unique_id=382493933]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+script = ExtResource("2_v5dby")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Drone" unique_id=781112229]
 libraries/ = SubResource("AnimationLibrary_1fp7r")
@@ -266,28 +282,28 @@ bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3435742, 0.7589158, -0.9280036)
 bones/0/enabled = true
 bones/0/position = Vector3(-1.3435742, 0.7589158, -0.9280036)
-bones/0/rotation = Quaternion(0, 0.2605488, 0, 0.9654607)
+bones/0/rotation = Quaternion(0, -0.98622316, 0, 0.1654203)
 bones/0/scale = Vector3(1, 1, 1)
 bones/1/name = "TR_Wing_2"
 bones/1/parent = -1
 bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5358429, 0.7589158, -1.0330335)
 bones/1/enabled = true
 bones/1/position = Vector3(1.5358429, 0.7589158, -1.0330335)
-bones/1/rotation = Quaternion(0, 0.2605488, 0, 0.9654607)
+bones/1/rotation = Quaternion(0, -0.98622316, 0, 0.1654203)
 bones/1/scale = Vector3(1, 1, 1)
 bones/2/name = "BR_Wing_2"
 bones/2/parent = -1
 bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3462284, 0.7589158, 1.4204152)
 bones/2/enabled = true
 bones/2/position = Vector3(1.3462284, 0.7589158, 1.4204152)
-bones/2/rotation = Quaternion(0, 0.2605488, 0, 0.9654607)
+bones/2/rotation = Quaternion(0, -0.98622316, 0, 0.1654203)
 bones/2/scale = Vector3(1, 1, 1)
 bones/3/name = "BL_Wing_2"
 bones/3/parent = -1
 bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3193241, 0.7589158, 1.3727467)
 bones/3/enabled = true
 bones/3/position = Vector3(-1.3193241, 0.7589158, 1.3727467)
-bones/3/rotation = Quaternion(0, 0.2605488, 0, 0.9654607)
+bones/3/rotation = Quaternion(0, -0.98622316, 0, 0.1654203)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "neutral_bone"
 bones/4/parent = -1
@@ -321,5 +337,5 @@ skeleton = NodePath("..")
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
 
 [node name="Camera" type="Camera3D" parent="CameraPivot" unique_id=1827175027]
-transform = Transform3D(1, 0, 0, 0, 0.9013096, 0.4331754, 0, -0.4331754, 0.9013096, 0, 2.799, 5.833)
+transform = Transform3D(1, 0, 0, 0, 0.9013096, 0.4331754, 0, -0.4331754, 0.9013096, 0, 2, 3)
 script = ExtResource("4_6m72w")

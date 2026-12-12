@@ -1,8 +1,9 @@
 extends Camera3D
 
 
-const PAN_SENSITIVITY: float = 0.0250
+const PAN_SENSITIVITY: float = 0.0125
 const ROT_SENSITIVITY: float = 0.0075
+const ZOOM_MULTIPLIER: float = 0.5
 
 @onready var pivot: Node3D = get_parent()
 
@@ -33,5 +34,5 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MouseButton.MOUSE_BUTTON_WHEEL_DOWN:
 			mouse_input = -1.0
 
-		var mouse_dir = cam_basis.z * mouse_input
+		var mouse_dir = cam_basis.z * mouse_input * ZOOM_MULTIPLIER
 		global_position -= mouse_dir

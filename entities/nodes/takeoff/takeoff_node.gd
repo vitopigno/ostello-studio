@@ -12,7 +12,11 @@ func _ready() -> void:
 
 
 func execute() -> void:
-	await super.execute()
+	get_tree().current_scene.drone.reset()
+	get_tree().current_scene.drone.target_position.y = 0.75
 
-	#Tello.send_command("command")
-	Tello.send_command("takeoff")
+	if Tello.has_connection:
+		#Tello.send_command("battery?")
+		await Tello.send_command("takeoff")
+	else:
+		await get_tree().create_timer(1.0).timeout

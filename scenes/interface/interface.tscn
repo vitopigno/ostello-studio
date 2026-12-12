@@ -519,6 +519,7 @@ size = Vector2i(300, 243)
 render_target_update_mode = 4
 
 [node name="World" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World/SubViewportContainer/SubViewport" unique_id=290128004 instance=ExtResource("2_imcys")]
+unique_name_in_owner = true
 
 [node name="Fade" type="TextureRect" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/TabContainer/World" unique_id=488143]
 layout_mode = 1
@@ -552,9 +553,17 @@ grow_vertical = 2
 texture = ExtResource("12_bqrpn")
 expand_mode = 1
 
-[node name="Control" type="Control" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer" unique_id=1077321759]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer" unique_id=792695578]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="ConnectButton" type="Button" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/VBoxContainer" unique_id=1621980026]
+layout_mode = 2
+text = "CONNECT"
+
+[node name="BatteryLabel" type="Label" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/VBoxContainer" unique_id=80093651]
+layout_mode = 2
+text = "Battery: ???"
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=824059854]
 title = "Open a File"
@@ -599,3 +608,4 @@ speed_scale = 1.5
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/SaveProjectButton" to="." method="_on_save_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/OpenProjectButton" to="." method="_on_open_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/StartProjectButton" to="." method="_on_start_project_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/VBoxContainer/ConnectButton" to="." method="_on_connect_button_pressed"]
