@@ -14,6 +14,8 @@ func _ready() -> void:
 
 	graph_edit.load_project(graph_edit.BLANK_PROJECT)
 
+	Tello.state_received.connect(_on_state_received)
+
 	if not OS.has_feature("editor"):
 		$Startup/Icon/AnimationPlayer.play(&"logo")
 
@@ -53,3 +55,7 @@ func _on_start_project_button_pressed() -> void:
 
 func _on_connect_button_pressed() -> void:
 	Tello.try_connection()
+
+
+func _on_state_received(state: Dictionary) -> void:
+	$%BatteryLabel.text = "Battery: %s%%" % state.get("bat", "???")

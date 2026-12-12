@@ -34,7 +34,17 @@ func _process(_delta: float) -> void:
 
 	for peer: PacketPeerUDP in _peers:
 		if peer.get_available_packet_count() > 0:
-			print(peer.get_packet().get_string_from_utf8())
+			var packet: String = peer.get_packet().get_string_from_utf8()
+			var state: Dictionary = {}
+
+			for data: String in packet.split(";", false):
+				if data.strip_edges().is_empty():
+					continue
+
+				var values: Array = data.split(":")
+				state[values[0]] = values[1]
+
+			state_received.emit(state)
 			_last_heartbeat = Time.get_ticks_msec()
 		elif Time.get_ticks_msec() - _last_heartbeat >= TIMEOUT_MS:
 			print("timeout!")

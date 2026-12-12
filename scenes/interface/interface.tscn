@@ -562,8 +562,9 @@ layout_mode = 2
 text = "CONNECT"
 
 [node name="BatteryLabel" type="Label" parent="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/VBoxContainer" unique_id=80093651]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Battery: ???"
+text = "Battery: ???%"
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=824059854]
 title = "Open a File"
