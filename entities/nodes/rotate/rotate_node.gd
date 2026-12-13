@@ -19,9 +19,9 @@ func _ready() -> void:
 	$AmountBox.value = data.get("amount", 90)
 
 
-func execute() -> void:
+func execute() -> bool:
 	if $AmountBox.value == 0:
-		return
+		return true
 
 	get_tree().current_scene.drone.target_rotation.y -= deg_to_rad($AmountBox.value)
 
@@ -29,10 +29,11 @@ func execute() -> void:
 		var command: String = "cw" if $AmountBox.value > 0 else "ccw"
 		command += " %d" % absi($AmountBox.value)
 
-		var okay: bool = await Tello.send_command(command)
-		print(okay)
+		var was_successful: bool = await Tello.send_command(command)
+		return was_successful
 	else:
 		await get_tree().create_timer(2.5).timeout
+		return true
 
 
 func _on_amount_box_value_changed(value: float) -> void:

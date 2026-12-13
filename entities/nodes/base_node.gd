@@ -14,5 +14,6 @@ func _ready() -> void:
 	type = scene_file_path.split("/")[-2]
 
 
-func execute() -> void:
+func execute() -> bool:
 	await get_tree().create_timer(0.5).timeout
+	return true

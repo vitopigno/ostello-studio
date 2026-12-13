@@ -49,22 +49,20 @@ func _process(_delta: float) -> void:
 		elif Time.get_ticks_msec() - _last_heartbeat >= TIMEOUT_MS:
 			print("timeout!")
 			_peers.erase(peer)
+			has_connection = false
 
 	if _is_waiting:
 		if _client.get_available_packet_count() > 0:
 			var packet: String = _client.get_packet().get_string_from_utf8()
 
-			print(packet)
+			print("Received response: %s" % packet)
 
 			_is_waiting = false
 			has_connection = true
-			print("stop waiting...")
 
 			var command_id: int = _commands.pop_front()[1]
 
 			emit_signal("command_%d_finished" % command_id, packet == "ok")
-		else:
-			print("...")
 	elif not _commands.is_empty():
 		var command: String = _commands.front()[0]
 		print("Sending %s" % command)
@@ -90,13 +88,17 @@ func try_connection() -> void:
 	send_command("command")
 
 
-func send_command(command: String) -> Signal:
+func send_command(command: String, force: bool = false) -> Signal:
 	_commands_counter += 1
 
 	add_user_signal("command_%d_finished" % _commands_counter, [
 		{name: "completed", "type": TYPE_BOOL
 	}])
 
-	_commands.push_back([command, _commands_counter])
+	if force:
+		_commands = [[command, _commands_counter]]
+		_is_waiting = false
+	else:
+		_commands.push_back([command, _commands_counter])
 
 	return Signal(self, "command_%d_finished" % _commands_counter)

@@ -53,6 +53,22 @@ func _on_start_project_button_pressed() -> void:
 	graph_edit.run_project()
 
 
+func _on_stop_project_button_pressed() -> void:
+	# TODO: Move this in its own function, refine the stopping logic, maybe by using
+	# a custom await that can be interrupted instead of an get_tree().create_timer().
+	graph_edit.halt_execution = true
+	for command: Array in Tello._commands:
+		Tello.emit_signal("command_%d_finished" % command[1], false)
+	Tello._commands.clear()
+	Tello._is_waiting = false
+
+	if Tello.has_connection:
+		if Input.is_key_pressed(KEY_CTRL):
+			Tello.send_command("emergency", true)
+		else:
+			Tello.send_command("land", true)
+
+
 func _on_connect_button_pressed() -> void:
 	Tello.try_connection()
 

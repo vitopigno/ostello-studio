@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ci1q361pcss6p"]
+
+[ext_resource type="PackedScene" uid="uid://kfac2s6i2p7w" path="res://entities/nodes/base_node.tscn" id="1_yqnu8"]
+[ext_resource type="Script" uid="uid://wfwndtg2dufa" path="res://entities/nodes/flip/flip_node.gd" id="2_hh3gl"]
+[ext_resource type="Texture2D" uid="uid://cf21e3434ypef" path="res://assets/textures/nodes/flip.svg" id="3_74jcb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uorc"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2627451, 0.23137255, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="FlipNode" unique_id=1220052554 instance=ExtResource("1_yqnu8")]
+clip_children = 2
+custom_minimum_size = Vector2(120, 120)
+offset_right = 120.0
+offset_bottom = 120.0
+title = "Flip"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+script = ExtResource("2_hh3gl")
+
+[node name="Icon" type="TextureRect" parent="." index="1" unique_id=982418319]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_74jcb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DirectionButton" type="OptionButton" parent="." index="2" unique_id=1812004746]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_3uorc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3uorc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3uorc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_3uorc")
+selected = 0
+allow_reselect = true
+item_count = 4
+popup/item_0/text = "LEFT"
+popup/item_0/id = 0
+popup/item_1/text = "RIGHT"
+popup/item_1/id = 1
+popup/item_2/text = "FORWARD"
+popup/item_2/id = 2
+popup/item_3/text = "BACK"
+popup/item_3/id = 3
+
+[connection signal="item_selected" from="DirectionButton" to="." method="_on_direction_button_item_selected"]

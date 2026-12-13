@@ -609,4 +609,5 @@ speed_scale = 1.5
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/SaveProjectButton" to="." method="_on_save_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/OpenProjectButton" to="." method="_on_open_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/StartProjectButton" to="." method="_on_start_project_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/HBoxContainer/StopProjectButton" to="." method="_on_stop_project_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HSplitContainer/ViewPanel/VBoxContainer/VBoxContainer/ConnectButton" to="." method="_on_connect_button_pressed"]

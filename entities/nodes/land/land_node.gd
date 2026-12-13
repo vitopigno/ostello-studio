@@ -11,10 +11,12 @@ func _ready() -> void:
 	)
 
 
-func execute() -> void:
+func execute() -> bool:
 	get_tree().current_scene.drone.target_position.y = 0.0
 
 	if Tello.has_connection:
-		await Tello.send_command("land")
+		var was_successful: bool = await Tello.send_command("land")
+		return was_successful
 	else:
 		await get_tree().create_timer(1.0).timeout
+		return true

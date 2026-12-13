@@ -13,8 +13,8 @@ func _ready() -> void:
 	$LineEdit.text = data.get("value", "")
 
 
-func execute() -> void:
-	super.execute()
+func execute() -> bool:
+	return await super.execute()
 
 	#await get_tree().create_timer($LineEdit.value).timeout
 

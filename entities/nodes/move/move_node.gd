@@ -26,7 +26,7 @@ func _ready() -> void:
 	$AmountBox.value = data.get("amount", 20)
 
 
-func execute() -> void:
+func execute() -> bool:
 	get_tree().current_scene.drone.target_position += [
 		Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD
 	][$TypeButton.selected].rotated(Vector3.UP, get_tree().current_scene.drone.target_rotation.y) * ($AmountBox.value / 100.0)
@@ -35,10 +35,11 @@ func execute() -> void:
 		var command: String = ["up", "down", "left", "right", "forward", "back"][$TypeButton.selected]
 		command += " %d" % $AmountBox.value
 
-		var okay: bool = await Tello.send_command(command)
-		print(okay)
+		var was_successful: bool = await Tello.send_command(command)
+		return was_successful
 	else:
 		await get_tree().create_timer(2.5).timeout
+		return true
 
 
 func _on_amount_box_value_changed(value: float) -> void:

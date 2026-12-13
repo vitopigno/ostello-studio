@@ -3,6 +3,8 @@ extends GraphEdit
 
 const BLANK_PROJECT: String = "res://assets/blank2.tello"
 
+var halt_execution: bool = false
+
 
 func _ready() -> void:
 	connection_request.connect(_on_connection_request)
@@ -67,7 +69,11 @@ func run_project() -> void:
 		var node: GraphNode = nodes.pop_front()
 
 		node.selected = true
-		await node.execute()
+		var was_successful: bool = await node.execute()
+
+		if not was_successful or halt_execution:
+			halt_execution = false
+			break
 
 		for conn: Dictionary in _get_connection_list_from_port(node.name, 0):
 			if conn.type == "left":
